@@ -6,7 +6,6 @@ on:
   push:
     branches:
       - github-actions
-
 jobs:
   linting:
     uses: ./.github/workflows/linter.yml
@@ -22,3 +21,6 @@ jobs:
 
   docker-scanning:
     uses: ./.github/workflows/docker-security-scan.yml
+
+  sonar-scan:
+    uses: ./.github/workflows/sonarqube-sast-scan.yml
