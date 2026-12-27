@@ -20,11 +20,9 @@ jobs:
     uses: ./.github/workflows/dependency-audit.yml
 
   docker-scanning:
-    needs: [linting, gitleak, code-testing, dependency-audit]
     uses: ./.github/workflows/docker-security-scan.yml
 
   sonar-scan:
-    needs: [linting, gitleak, code-testing, dependency-audit, docker-scanning]
     uses: ./.github/workflows/sonarqube-sast-scan.yml
     secrets: inherit
 
