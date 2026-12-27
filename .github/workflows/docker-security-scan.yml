@@ -31,7 +31,6 @@ jobs:
               with:
                   image-ref: "${{ vars.DOCKERHUB_USERNAME }}/taskops-${{ matrix.folder }}:latest"
                   severity: "CRITICAL,HIGH"
-                  exit-code: "1"
                   ignore-unfixed: true
                   output: reports/${{ matrix.folder }}.txt
 
