@@ -38,3 +38,8 @@ jobs:
       ]
     uses: ./.github/workflows/docker-push.yml
     secrets: inherit
+
+  deploy:
+    needs: [docker-build]
+    uses: ./.github/workflows/deploy.yml
+    secrets: inherit
