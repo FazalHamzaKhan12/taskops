@@ -11,15 +11,12 @@ jobs:
     uses: ./.github/workflows/linter.yml
 
   gitleak:
-    needs: [linting]
     uses: ./.github/workflows/gitleaks-secret-scan.yml
 
   code-testing:
-    needs: [linting, gitleak]
     uses: ./.github/workflows/code-test.yml
 
   dependency-audit:
-    needs: [linting, gitleak, code-testing]
     uses: ./.github/workflows/dependency-audit.yml
 
   docker-scanning:

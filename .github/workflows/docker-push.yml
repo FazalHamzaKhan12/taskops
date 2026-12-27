@@ -46,4 +46,4 @@ jobs:
           context: ${{ matrix.folder }}
           file: ${{ matrix.folder }}/Dockerfile
           push: true
-          tags: ${{ matrix.folder }}/taskops:latest
+          tags: ${{ vars.DOCKERHUB_USERNAME }}/${{ matrix.folder }}-taskops:latest
